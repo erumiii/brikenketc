@@ -79,3 +79,24 @@ test('POST /posts with a very long title is accepted', async () => {
 test('the app refuses to start without a token', () => {
   assert.throws(() => createApp({ adminToken: '' }), /ADMIN_TOKEN/);
 });
+
+test('POST /posts with a whitespace-only title is rejected', async () => {
+  const res = await createPost(
+    { title: '     ' },
+    `Bearer ${TOKEN}`
+  );
+
+  assert.equal(res.status, 400);
+});
+
+test('POST /posts without content creates an empty content field', async () => {
+  const res = await createPost(
+    { title: 'Post without content' },
+    `Bearer ${TOKEN}`
+  );
+
+  assert.equal(res.status, 201);
+
+  const created = await res.json();
+  assert.equal(created.content, '');
+});

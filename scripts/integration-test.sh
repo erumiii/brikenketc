@@ -31,6 +31,23 @@ check "POST /posts without token" 401 \
 check "POST /posts with token" 201 \
   "$(status -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
     -d '{"title":"Hello from CI"}' "$BASE_URL/posts")"
+    # Verify that a newly created post appears in the posts collection.
+integration_title="Integration check $(date +%s)"
+
+curl -s -X POST \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d "{\"title\":\"$integration_title\"}" \
+  "$BASE_URL/posts" > /dev/null
+
+posts_body="$(curl -s "$BASE_URL/posts")"
+
+if printf '%s' "$posts_body" | grep -Fq "$integration_title"; then
+  echo "PASS  GET /posts includes newly created post"
+else
+  echo "FAIL  GET /posts does not include newly created post"
+  failures=$((failures + 1))
+fi
 check "GET /posts/1" 200 "$(status "$BASE_URL/posts/1")"
 check "GET /posts/999" 404 "$(status "$BASE_URL/posts/999")"
 check "POST /posts with invalid JSON" 400 \
