@@ -12,12 +12,19 @@
 
 ## 2. Bukti Phase 1
 Repository: https://github.com/keylaghassani1-boop/sdic-break-and-catch-kelompok9
+
 Run merah pertama: https://github.com/keylaghassani1-boop/sdic-break-and-catch-kelompok9/actions/runs/48548000723
+
 Gate yang gagal: secret-scan merah karena token hardcoded di src/config.js baris 5. build-scan-test tidak jalan karena menunggu secret-scan, padahal image masih node:16 dan berjalan sebagai root.
+
 Pull request perbaikan: https://github.com/keylaghassani1-boop/sdic-break-and-catch-kelompok9/pull/1
+
 Run hijau dengan DEPLOYED: https://github.com/keylaghassani1-boop/sdic-break-and-catch-kelompok9/actions/runs/49105216892
+
 Manual deploy nginx latest ditolak: https://github.com/keylaghassani1-boop/sdic-break-and-catch-kelompok9/actions/runs/49105371778
+
 Manual deploy image sendiri diterima: https://github.com/keylaghassani1-boop/sdic-break-and-catch-kelompok9/actions/runs/49105421683
+
 Ruleset main: https://github.com/keylaghassani1-boop/sdic-break-and-catch-kelompok9/rules/29413297
 
 ## 3. Attacks Received
