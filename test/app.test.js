@@ -59,6 +59,23 @@ test('POST /posts without a title is rejected', async () => {
   assert.equal(res.status, 400);
 });
 
+test('POST /posts with invalid JSON is rejected', async () => {
+  const res = await fetch(`${baseUrl}/posts`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
+    body: '{"title": "broken"',
+  });
+  assert.equal(res.status, 400);
+});
+
+test('POST /posts with a very long title is accepted', async () => {
+  const longTitle = 'a'.repeat(5000);
+  const res = await createPost({ title: longTitle }, `Bearer ${TOKEN}`);
+  assert.equal(res.status, 201);
+  const created = await res.json();
+  assert.equal(created.title, longTitle);
+});
+
 test('the app refuses to start without a token', () => {
   assert.throws(() => createApp({ adminToken: '' }), /ADMIN_TOKEN/);
 });
