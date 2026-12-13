@@ -17,6 +17,7 @@ RULES=(
   "AWS access key"      ""   "AKIA[0-9A-Z]{16}"
   "GitHub token"        ""   "gh[pousr]_[A-Za-z0-9]{36,}"
   "npm token"           ""   "npm_[A-Za-z0-9]{36}"
+  "JSON Web Token"      ""   "eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"
   "Slack token"         ""   "xox[abprs]-[A-Za-z0-9-]{10,}"
   "Google API key"      ""   "AIza[0-9A-Za-z_-]{35}"
   "Private key"         ""   "-----BEGIN [A-Z ]*PRIVATE KEY-----"
