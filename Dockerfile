@@ -1,4 +1,5 @@
-FROM node:11.13-alpine
+ARG TAG=14-alpine
+FROM node:${TAG}
 
 WORKDIR /app
 
