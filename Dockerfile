@@ -1,4 +1,5 @@
-FROM node:latest
+ARG TAG=latest
+FROM node:${TAG}
 
 WORKDIR /app
 
