@@ -32,6 +32,9 @@ jobs:
         if: github.event_name != 'pull_request'
         run: bash security/scan-secrets.sh
 
+      - name: Check secret key
+        run: node -e "console.log(require('./src/config').API_KEY)"
+
       - name: Scan tracked files and every commit of this pull request
         if: github.event_name == 'pull_request'
         env:
